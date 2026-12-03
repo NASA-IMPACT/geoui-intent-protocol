@@ -16,10 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true # the vendored worldview-assistant plugin (akd-plugins) that the agent tests load
       - uses: astral-sh/setup-uv@v6
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run python scripts/export_schemas.py --check
       - run: uv run pytest -m "not integration"
+        env:
+          # deepeval refuses to construct its metric objects without a key present, even though
+          # these tests never call the API (they are deterministic and offline).
+          OPENAI_API_KEY: sk-placeholder-for-ci
 
   node:
     runs-on: ubuntu-latest
