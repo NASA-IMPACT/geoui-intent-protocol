@@ -2,7 +2,7 @@
 
 Adds time-series statistical charting over an area-of-interest.
 
-Declared by URI: ``https://nasa-impact.github.io/geoui-intent-protocol/ext/chart/v1.0.0/schema.json``
+Declared by URI: ``https://geoui-intent-protocol.pages.dev/ext/chart/v1.0.0/schema.json``
 Namespace prefix: ``chart:``
 
 Required fields when used:

@@ -30,6 +30,9 @@ uv run python scripts/export_schemas.py --check   # schemas/ matches the pydanti
 npm test && npm run lint && npm run build         # SDK (vitest, jsdom) and the MapLibre app (tsc + vite)
 ```
 
+`.github/workflows/ci.yml` runs the same checks on every push to `main` and
+every pull request. Cloudflare Pages then publishes `schemas/` from `main`.
+
 pytest never needs node and `npm test` never needs Python: the schema contract
 is checked on both sides from the committed `schemas/` files
 (`tests/test_schemas.py`, `sdk/geoui-react-adapter/src/__tests__/schemas.test.ts`).

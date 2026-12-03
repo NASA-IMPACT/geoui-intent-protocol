@@ -2,7 +2,7 @@
 
 Adds A/B comparison (side-by-side or overlay) to a GeoIntent.
 
-Declared by URI: ``https://nasa-impact.github.io/geoui-intent-protocol/ext/compare/v1.0.0/schema.json``
+Declared by URI: ``https://geoui-intent-protocol.pages.dev/ext/compare/v1.0.0/schema.json``
 Namespace prefix: ``compare:``
 
 Required fields when used:

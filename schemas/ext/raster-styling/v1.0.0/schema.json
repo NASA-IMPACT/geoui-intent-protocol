@@ -1,5 +1,5 @@
 {
-  "$id": "https://nasa-impact.github.io/geoui-intent-protocol/ext/raster-styling/v1.0.0/schema.json",
+  "$id": "https://geoui-intent-protocol.pages.dev/ext/raster-styling/v1.0.0/schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Typed view of the ``raster-styling:*`` fields on a LayerRef.",
   "properties": {
