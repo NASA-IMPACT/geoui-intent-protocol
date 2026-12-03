@@ -84,4 +84,5 @@ directories are frozen records.
 
 | Command | What it does |
 |---|---|
-| (automatic) `.github/workflows/pages.yml` | On every push to `main` in `NASA-IMPACT/geoui-intent-protocol` that touches `schemas/**`, runs the schema drift check and publishes `schemas/` as https://nasa-impact.github.io/geoui-intent-protocol/, so each extension URI resolves to its file. Skipped in other repositories. Can also be started from the Actions tab (`workflow_dispatch`). |
+| (automatic) `.github/workflows/ci.yml` | On every push to `main` and every pull request: ruff, the schema drift check (`export_schemas.py --check`), `pytest -m "not integration"`, and `npm test && npm run lint && npm run build`. |
+| (automatic) Cloudflare Pages | On every push to `main`, publishes `schemas/` as the root of https://geoui-intent-protocol.pages.dev/ (no build; output directory `schemas`), so each extension URI resolves to its file. Configured in the Cloudflare dashboard, not in the repository. |

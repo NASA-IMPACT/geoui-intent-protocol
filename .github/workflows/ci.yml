@@ -1,0 +1,35 @@
+# The checks from CONTRIBUTING.md, on every push to main and every pull request.
+#
+# Publishing is not done here: Cloudflare Pages deploys schemas/ as the root of
+# SCHEMAS_BASE_URL (geoui/extensions/spec.py) on every push to main, with no build
+# step, so the drift check below is what keeps the published files equal to the models.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run python scripts/export_schemas.py --check
+      - run: uv run pytest -m "not integration"
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
