@@ -4,7 +4,7 @@ Per-layer rendering hints for raster layers. Unlike the intent-level
 extensions (compare, chart), this extension's fields live on each
 LayerRef rather than on the GeoIntent root.
 
-Declared by URI: ``https://nasa-impact.github.io/geoui-intent-protocol/ext/raster-styling/v1.0.0/schema.json``
+Declared by URI: ``https://geoui-intent-protocol.pages.dev/ext/raster-styling/v1.0.0/schema.json``
 Namespace prefix: ``raster-styling:``
 
 Optional fields per layer:

@@ -22,9 +22,9 @@ from geoui.core import GeoIntent
 Scope = Literal["intent", "layer"]
 
 #: Where the published schemas live: ``schemas/`` of the repository, served as the root of this
-#: site by ``.github/workflows/pages.yml``. Every extension URI is the address of its own
-#: ``schema.json`` there (``<base>/<schema_path>``).
-SCHEMAS_BASE_URL = "https://nasa-impact.github.io/geoui-intent-protocol"
+#: site by Cloudflare Pages on every push to ``main``. Every extension URI is the address of its
+#: own ``schema.json`` there (``<base>/<schema_path>``).
+SCHEMAS_BASE_URL = "https://geoui-intent-protocol.pages.dev"
 JSON_SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 _DOCUMENT_ONLY_KEYS = ("$schema", "$id", "x-geoui")
 

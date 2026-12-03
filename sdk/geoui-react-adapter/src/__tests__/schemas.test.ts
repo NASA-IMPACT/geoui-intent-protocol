@@ -26,7 +26,7 @@ describe("extensions", () => {
 
   it("carry the document's $id as their URI and its x-geoui metadata", () => {
     expect(extensions.compare.uri).toBe(compareDoc.$id);
-    expect(extensions.compare.uri).toBe("https://nasa-impact.github.io/geoui-intent-protocol/ext/compare/v1.0.0/schema.json");
+    expect(extensions.compare.uri).toBe("https://geoui-intent-protocol.pages.dev/ext/compare/v1.0.0/schema.json");
     expect(compareDoc["x-geoui"]).toEqual({
       name: extensions.compare.name,
       scope: extensions.compare.scope,
@@ -37,7 +37,7 @@ describe("extensions", () => {
     expect(extensions.compare.fields_schema).not.toHaveProperty("$id");
     for (const spec of Object.values(extensions)) {
       // The URI is the address of the file: its tail is the path under schemas/.
-      expect(spec.uri).toMatch(/^https:\/\/nasa-impact\.github\.io\/geoui-intent-protocol\/ext\/[a-z-]+\/v\d+\.\d+\.\d+\/schema\.json$/);
+      expect(spec.uri).toMatch(/^https:\/\/geoui-intent-protocol\.pages\.dev\/ext\/[a-z-]+\/v\d+\.\d+\.\d+\/schema\.json$/);
     }
   });
 });

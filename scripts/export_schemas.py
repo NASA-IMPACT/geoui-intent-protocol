@@ -2,8 +2,8 @@
 
 pydantic is the single source of truth for the GeoUI document shape; the
 committed JSON is what non-Python consumers (the ``@geoui/react-adapter`` SDK, any
-other adapter) read, and ``schemas/`` is also what ``.github/workflows/pages.yml``
-publishes as the root of ``SCHEMAS_BASE_URL``, so every file's path is its URL.
+other adapter) read, and ``schemas/`` is also what Cloudflare Pages publishes as
+the root of ``SCHEMAS_BASE_URL``, so every file's path is its URL.
 
 - ``schemas/geo_intent.json`` is ``GeoIntent``'s JSON Schema.
 - ``schemas/ext/<prefix>/v<version>/schema.json`` is each shipped extension's
