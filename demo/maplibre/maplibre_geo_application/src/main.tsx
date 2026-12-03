@@ -4,7 +4,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { GeoUIProvider } from "@geoui/react-adapter";
 import { App } from "./App";
+import { installGibsProtocol } from "./gibs";
 import { CATALOGUE } from "./layers";
+
+installGibsProtocol();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
